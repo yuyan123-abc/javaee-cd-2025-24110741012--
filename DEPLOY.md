@@ -42,7 +42,7 @@ mvn clean package -DskipTests
 ```bash
 # 初始化数据库（首次）
 docker compose up -d db
-docker exec -i scenic-mysql mysql -uroot -p<root密码> < sql/init.sql
+docker exec -i scenic-mysql mysql -uroot -p<root密码> < db/init.sql
 
 # 启动全部服务
 docker compose up -d --build
@@ -77,7 +77,7 @@ curl http://<服务器IP>:8080/scenic/health
 | --- | --- | --- |
 | `ClassNotFoundException: com.mysql.cj.jdbc.Driver` | 驱动未打包 | 确认 pom.xml 中 mysql-connector-j scope 为 runtime，重新构建 |
 | `Access denied for user` | 账号或密码错误 | 检查 `.env` 中 SCENIC_DB_USER / PASSWORD |
-| `Unknown database 'scenic'` | 未初始化 | 执行 `sql/init.sql` |
+| `Unknown database 'scenic'` | 未初始化 | 执行 `db/init.sql` |
 | 404 | WAR 未解压或上下文错误 | 访问 `/scenic/`，检查 webapps 目录 |
 | 容器反复重启 | MySQL 未就绪 | 已配置 healthcheck 与 depends_on，等待约 20 秒再访问 |
 | JSP 报 jakarta 错误 | 混用了 Tomcat10/Jakarta JSTL | 必须使用 Tomcat9 + JSTL 1.2 |

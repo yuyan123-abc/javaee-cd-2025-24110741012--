@@ -1,7 +1,30 @@
+# 编译产物
 target/
-.smarttomcat/
-.idea/
-*.iml
 *.war
 *.class
+
+# IDE 配置（含本地绝对路径）
+.idea/
+*.iml
+.smarttomcat/
+.classpath
+.project
+.settings/
+
+# 本地环境与密钥
+.env
+*.env.local
+config/application.properties
+*.pem
+*.key
+
+# 操作系统
+.DS_Store
+Thumbs.db
+
+# 临时文件
+~$*
+*.tmp
+
+# 过程素材作业（不纳入正式仓库）
 reports/

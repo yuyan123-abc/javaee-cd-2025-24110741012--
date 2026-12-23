@@ -9,7 +9,7 @@ services:
       MYSQL_USER: ${SCENIC_DB_USER:-scenic_app}
       MYSQL_PASSWORD: ${SCENIC_DB_PASSWORD:-change_me}
     volumes:
-      - ./sql/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
       - dbdata:/var/lib/mysql
     healthcheck:
       test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
