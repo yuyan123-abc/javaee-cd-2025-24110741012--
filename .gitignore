@@ -1,0 +1,7 @@
+target/
+.smarttomcat/
+.idea/
+*.iml
+*.war
+*.class
+reports/
