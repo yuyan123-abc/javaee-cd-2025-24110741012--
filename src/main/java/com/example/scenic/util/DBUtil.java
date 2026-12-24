@@ -4,7 +4,7 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 public final class DBUtil {
     private static final String URL = env("SCENIC_DB_URL",
-        "jdbc:mysql://127.0.0.1:3307/scenic?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true");
+        "jdbc:mysql://127.0.0.1:3306/scenic?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true");
     private static final String USER = env("SCENIC_DB_USER", "scenic_app");
     private static final String PASSWORD = env("SCENIC_DB_PASSWORD", "123456");
     private static boolean driverLoaded = false;
