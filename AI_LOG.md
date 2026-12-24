@@ -14,7 +14,7 @@
 | # | 时间（实验） | 工具 | 目的 | 提示要点 | 产出摘要 | 采纳与修改情况 |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | 实验四 | 通义灵码 | 生成 `TicketListServlet` + `TicketDAO` 骨架 | "用 JavaEE8 的 javax.servlet.* 写 TicketListServlet 连接 MySQL8 查询 ticket 表转发 JSP" | 生成 `@WebServlet("/tickets")` 与 DAO 片段，但初始用 `jakarta.servlet.http.HttpServlet`，DAO 中密码硬编码 `123456` | 部分采纳：import 改回 `javax.*`；密码改为环境变量 `SCENIC_DB_PASSWORD`；补全 try-with-resources。验证 `mvn clean package` 通过 |
-| 2 | 实验四 | DeepSeek | 生成建表 SQL 与初始化数据 | "按门票/预约/导览/核销实体生成 MySQL8 建表语句" | 生成 5 张表 DDL 与初始数据 | 采纳并修正：按业务补充外键与 `status` 默认值、`stock>0` 约束；产物 `db/init.sql` |
+| 2 | 实验四 | DeepSeek | 生成 `db/init.sql` 建库脚本与初始化数据 | "按门票/预约/导览/核销/用户实体生成 MySQL8 建表语句与初始数据，使用 utf8mb4、InnoDB" | 生成 5 张表 DDL 与初始数据，但外键、默认值与约束不完整 | 采纳并逐项修改：①补齐外键 `reservation.ticket_id→ticket.id`、`checkin.reservation_id→reservation.id`；②`reservation.status` 设为 `NOT NULL DEFAULT '已预约'`；③`ticket.stock` 设为 `NOT NULL DEFAULT 0` 并在扣减 SQL 加 `AND stock>0` 防超卖；④统一 `utf8mb4` / `utf8mb4_unicode_ci` 与 InnoDB；⑤补充 3 条门票、2 条导览、1 个 staff 初始数据。产物 `db/init.sql`，执行后一键建库成功 |
 | 3 | 实验四 | 通义灵码 | 生成 JSTL 列表 JSP 片段 | "用 JSTL 1.2 遍历门票列表" | 生成 `<c:forEach>` 列表片段 | 采纳，加入空列表提示与 UTF-8 编码 |
 | 4 | 实验四 | 通义灵码 | 版本升级建议审查 | 询问是否升级 `jakarta.servlet-api 6.0` + Tomcat10、SpringBoot3 | 建议升级到 JakartaEE/SpringBoot3 | **拒绝**：违反 JavaEE8 基线，保留 `javax.servlet-api 4.0.1` + Tomcat9 + Maven WAR，登记于冲突记录 |
 | 5 | 实验五 | DeepSeek | 生成核心业务规则代码 | "生成预约新增与库存扣减逻辑" | 生成 `ReservationService.create`，但允许预约过去日期 | 部分采纳：增加 `visitDate.isBefore(LocalDate.now())` 校验与姓名非空校验，形成 BR-01/02 |

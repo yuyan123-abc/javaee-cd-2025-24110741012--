@@ -52,9 +52,7 @@ http://localhost:8080/scenic/login.jsp
 
 ## 配对部署验证
 
-本项目已由搭档 ascend-99 在其 Docker 20.10 环境中依据 DEPLOY.md 独立部署成功，
-访问 `http://<搭档环境IP>:8080/scenic/login.jsp` 完成登录、预约与核销演示。
-证据见搭档仓库 issue #3 与截图。（请将 IP 与 issue 链接替换为实际值）
+本项目与搭档 `ascend-99`（class-grade-manager）完成了双向独立部署确认：搭档依据 [DEPLOY.md](DEPLOY.md) 在其 Docker 20.10 环境中从零启动本项目并走通登录、预约与核销主流程；本人也在本机独立部署了搭档项目。部署环境、命令级步骤、遇到的问题及排查过程详见实验六、实验七报告（`reports/` 目录）。
 
 ## 目录说明
 
